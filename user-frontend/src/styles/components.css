@@ -1,0 +1,213 @@
+/* ============================================================
+   通用页面组件样式（栅格卡片、筛选栏、详情排版等）
+   ============================================================ */
+
+/* ---------- 栅格卡片 ---------- */
+.grid {
+  display: grid;
+  gap: 22px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) {
+  .grid-4 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 880px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ---------- 内容卡 ---------- */
+.c-item {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.c-item .cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.c-item .cover .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+.c-item .body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.c-item .c-title {
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.c-item .c-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-mute);
+  font-size: 12.5px;
+  margin-top: auto;
+}
+.c-item .c-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* ---------- 筛选/工具条 ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 16px 20px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 26px;
+}
+.toolbar .grow { flex: 1; }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.chip.active {
+  background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-2));
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ---------- 详情排版 ---------- */
+.detail-head {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .detail-head { grid-template-columns: 1fr; gap: 24px; }
+}
+.prose {
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prose p { margin: 0 0 14px; }
+
+.info-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 26px;
+}
+@media (max-width: 640px) { .info-list { grid-template-columns: 1fr; } }
+.info-list .row {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.info-list .row .k { color: var(--ink-mute); min-width: 76px; }
+.info-list .row .v { color: var(--ink); flex: 1; }
+
+/* ---------- 统计 ---------- */
+.stat-row {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+.stat .n {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--cinnabar);
+  line-height: 1.1;
+}
+.stat .l { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+
+/* ---------- 空状态 ---------- */
+.empty {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-mute);
+}
+.empty .icon {
+  font-size: 46px;
+  margin-bottom: 14px;
+  opacity: 0.6;
+}
+.empty .txt { font-size: 15px; }
+.empty .sub { font-size: 13px; margin-top: 8px; opacity: 0.8; }
+
+/* 加载 */
+.loading-block {
+  text-align: center;
+  padding: 54px 0;
+  color: var(--ink-mute);
+}
+
+/* ---------- 通用排版块 ---------- */
+.panel {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+}
+.panel + .panel { margin-top: 22px; }
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-title::before {
+  content: '';
+  width: 5px; height: 20px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--cinnabar), var(--gold));
+}
+
+/* 头像 */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--paper-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cinnabar);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}

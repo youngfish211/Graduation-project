@@ -1,0 +1,146 @@
+/* ============================================================
+   数字文化展馆 · 现代风格主题
+   在 .theme-museum 容器内生效：深墨底色、鎏金描边、玻璃拟态
+   ============================================================ */
+
+.theme-museum {
+  --m-bg: #0d1014;
+  --m-bg-2: #141a21;
+  --m-panel: rgba(255, 255, 255, 0.045);
+  --m-line: rgba(217, 185, 105, 0.22);
+  --m-text: #e9e4d8;
+  --m-text-mute: #9aa2ad;
+  --m-gold: #d9b969;
+  --m-cyan: #6fd0c8;
+  background: radial-gradient(circle at 20% 0%, #1b2530 0%, #0d1014 46%), #0d1014;
+  color: var(--m-text);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.theme-museum a { color: inherit; }
+.theme-museum .section-title .t { color: #fff; }
+.theme-museum .section-title .desc { color: var(--m-text-mute); }
+.theme-museum .muted { color: var(--m-text-mute); }
+
+/* 展馆首页主视觉 */
+.museum-hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 62px 56px;
+  background:
+    linear-gradient(115deg, rgba(217, 185, 105, 0.14), rgba(111, 208, 200, 0.10) 60%, transparent),
+    linear-gradient(0deg, #0f141a, #171e26);
+  border: 1px solid var(--m-line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.museum-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(217, 185, 105, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 185, 105, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at 70% 40%, #000, transparent 72%);
+  pointer-events: none;
+}
+.museum-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  color: #fff;
+  letter-spacing: 0.16em;
+  position: relative;
+  z-index: 1;
+}
+.museum-hero .sub {
+  margin-top: 18px;
+  max-width: 620px;
+  color: var(--m-text-mute);
+  font-size: 15.5px;
+  line-height: 1.9;
+  position: relative;
+  z-index: 1;
+}
+.museum-hero .glow {
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(111, 208, 200, 0.35), transparent 68%);
+  filter: blur(6px);
+}
+
+/* 玻璃卡片 */
+.glass {
+  background: var(--m-panel);
+  border: 1px solid var(--m-line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.glass.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 185, 105, 0.5);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.theme-museum .c-item {
+  background: var(--m-panel);
+  border-color: var(--m-line);
+}
+.theme-museum .c-item .c-title { color: #fff; }
+.theme-museum .c-item .c-meta { color: var(--m-text-mute); }
+
+/* 展馆内按钮 */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--m-line);
+  background: rgba(217, 185, 105, 0.1);
+  color: var(--m-gold);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+.m-btn:hover {
+  background: rgba(217, 185, 105, 0.22);
+  box-shadow: 0 0 24px rgba(217, 185, 105, 0.3);
+}
+
+/* 文物详情 · 数据面板 */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 30px;
+}
+@media (max-width: 640px) { .spec-grid { grid-template-columns: 1fr; } }
+.spec-grid .row {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--m-line);
+  font-size: 14px;
+}
+.spec-grid .k { color: var(--m-text-mute); min-width: 76px; }
+.spec-grid .v { color: #fff; }
+
+/* 识别上传区 */
+.uploader {
+  border: 1.5px dashed var(--m-line);
+  border-radius: var(--radius);
+  padding: 46px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.uploader:hover {
+  border-color: var(--m-gold);
+  background: rgba(217, 185, 105, 0.06);
+}
+.uploader .ic { font-size: 42px; color: var(--m-gold); }

@@ -1,0 +1,275 @@
+/* ============================================================
+   传统文化传承平台 · 用户端设计系统
+   主题：国风暖色（宣纸、朱砂、鎏金、墨），数字展馆区另走现代风格
+   ============================================================ */
+
+:root {
+  /* 基础色 —— 国风暖色 */
+  --ink: #241f1a;          /* 墨 */
+  --ink-soft: #4a4238;
+  --ink-mute: #8a8074;
+  --paper: #f6f0e4;        /* 宣纸 */
+  --paper-2: #fffdf7;
+  --paper-3: #f1e8d6;
+  --cinnabar: #9e2b21;     /* 朱砂 */
+  --cinnabar-2: #c0392b;
+  --cinnabar-soft: #e9c9c2;
+  --gold: #b8923f;         /* 鎏金 */
+  --gold-2: #d9b969;
+  --gold-soft: #f0e2c0;
+  --jade: #2f6b58;         /* 青 */
+  --jade-soft: #d3e6de;
+  --line: #e7dcc7;
+  --line-strong: #d8c9ab;
+
+  --shadow-sm: 0 2px 10px rgba(80, 55, 20, 0.06);
+  --shadow: 0 12px 34px rgba(80, 55, 20, 0.10);
+  --shadow-lg: 0 26px 60px rgba(60, 40, 15, 0.16);
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --maxw: 1220px;
+  --header-h: 68px;
+
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+}
+
+/* 通用重置 */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(201, 162, 39, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 6%, rgba(158, 43, 33, 0.06), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(47, 107, 88, 0.05), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  font-size: 15px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+ul { margin: 0; padding: 0; list-style: none; }
+button { font-family: inherit; }
+
+/* 布局容器 */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 26px;
+}
+
+/* 页面标题（书法感） */
+.page-hero {
+  padding: 46px 0 26px;
+  text-align: center;
+}
+.page-hero h1 {
+  font-size: 38px;
+  letter-spacing: 0.14em;
+  position: relative;
+  display: inline-block;
+  padding: 0 26px;
+}
+.page-hero h1::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cinnabar), transparent);
+}
+.page-hero .sub {
+  margin-top: 26px;
+  color: var(--ink-mute);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 46px 0 22px;
+}
+.section-title .t {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title .t::before {
+  content: '';
+  width: 6px;
+  height: 24px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--cinnabar), var(--gold));
+}
+.section-title .desc {
+  color: var(--ink-mute);
+  font-size: 13.5px;
+  margin-left: 6px;
+}
+.section-title .more {
+  color: var(--cinnabar);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: gap 0.2s;
+}
+.section-title .more:hover { gap: 8px; }
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--cinnabar), var(--cinnabar-2));
+  color: #fff8ef;
+  box-shadow: 0 8px 20px rgba(158, 43, 33, 0.28);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(158, 43, 33, 0.36); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: #3a2c10;
+  box-shadow: 0 8px 20px rgba(184, 146, 63, 0.28);
+}
+.btn-gold:hover { transform: translateY(-2px); }
+.btn-ghost {
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* 卡片 */
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 标签胶囊 */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.pill-gold { background: var(--gold-soft); color: #7a5c14; border-color: var(--gold-2); }
+.pill-red { background: #f7e2dd; color: var(--cinnabar); border-color: var(--cinnabar-soft); }
+.pill-jade { background: var(--jade-soft); color: var(--jade); border-color: #b6d6c9; }
+
+/* 价格 */
+.price {
+  color: var(--cinnabar);
+  font-weight: 700;
+  font-family: var(--font-serif);
+}
+.price .unit { font-size: 0.7em; margin-right: 1px; }
+.price-old {
+  color: var(--ink-mute);
+  text-decoration: line-through;
+  font-size: 0.85em;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+/* 文本工具 */
+.muted { color: var(--ink-mute); }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 20px 0;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Element Plus 微调以贴合主题 */
+.el-button--primary {
+  --el-button-bg-color: var(--cinnabar);
+  --el-button-border-color: var(--cinnabar);
+  --el-button-hover-bg-color: var(--cinnabar-2);
+  --el-button-hover-border-color: var(--cinnabar-2);
+}
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+.el-tabs__item.is-active { color: var(--cinnabar); }
+.el-tabs__active-bar { background-color: var(--cinnabar); }
+.el-tabs__item:hover { color: var(--cinnabar); }
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus { box-shadow: 0 0 0 1px var(--cinnabar) inset; }
